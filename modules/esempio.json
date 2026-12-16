@@ -1,0 +1,13 @@
+{
+  "id": "esempio",
+  "category": "generic",
+  "homepage": "https://github.com/froll0/LightWebVTT/tree/HEAD/docs/esempio-modulo",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "file": "files/esempio-1.0.0.zip",
+      "sha256": "666841dc7fa9e45ed6d20c1813196bdfb7909c1a55204e114ed942c58ce99a4a",
+      "date": "2026-12-16"
+    }
+  ]
+}

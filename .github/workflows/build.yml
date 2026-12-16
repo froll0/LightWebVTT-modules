@@ -1,0 +1,63 @@
+# Controlla ogni richiesta di pubblicazione e, su main, pubblica il sito con index.json.
+name: Store
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'   # ogni lunedì: ricontrolla che i file dei moduli siano ancora raggiungibili
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # LightWebVTT dal sorgente: il controllo dei moduli (-check-module) è sempre quello più recente
+      - uses: actions/checkout@v4
+        with:
+          repository: froll0/LightWebVTT
+          path: lvtt-src
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: lvtt-src/go.mod
+          cache: false
+
+      - name: Compila LightWebVTT
+        run: cd lvtt-src && go build -trimpath -o ../lightwebvtt . && cd .. && ./lightwebvtt -version
+
+      - name: Controlla i moduli e costruisci il sito
+        run: python3 tools/build.py --site-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" --lvtt ./lightwebvtt
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

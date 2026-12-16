@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightWebVTT · Moduli</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<main class="store">
+  <div class="store-top">
+    <h1><a href="#/">Light<b>Web</b>VTT · <span data-t="title">Moduli</span></a></h1>
+    <a class="btn" href="#/" data-t="browse">Sfoglia</a>
+    <a class="btn primary" href="#/pubblica" data-t="publish">Pubblica un modulo</a>
+    <select id="lang" aria-label="Lingua / Language"><option value="it">Italiano</option><option value="en">English</option></select>
+  </div>
+
+  <section id="v-list">
+    <p class="lead" data-t-html="lead"></p>
+    <div class="filters">
+      <input id="q" type="search" autocomplete="off" data-t-ph="search">
+      <select id="f-lang"></select>
+      <select id="f-cat"></select>
+      <select id="f-sort"></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="v-mod" hidden>
+    <p><a href="#/" data-t="back">← Tutti i moduli</a></p>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <section id="v-pub" hidden>
+    <p class="lead" data-t="pubLead"></p>
+    <form class="form" id="pub">
+      <label for="p-url" data-t="pUrl"></label>
+      <input id="p-url" type="url" required placeholder="https://github.com/utente/progetto/releases/download/v1.0.0/modulo.zip">
+      <button type="button" id="p-read" data-t="pRead"></button>
+      <p class="hint" id="p-read-msg"></p>
+      <div id="p-manual" hidden>
+        <p class="hint" data-t-html="pManual"></p>
+        <div class="row3">
+          <div><label for="p-id">id</label><input id="p-id" required pattern="[a-z0-9][a-z0-9\-]{0,39}"></div>
+          <div><label for="p-ver" data-t="pVer"></label><input id="p-ver" required pattern="\d+\.\d+\.\d+.*"></div>
+          <div class="wide"><label for="p-sha">sha256</label><input id="p-sha" required pattern="[0-9a-f]{64}"></div>
+        </div>
+      </div>
+      <label for="p-cat" data-t="pCat"></label>
+      <select id="p-cat"></select>
+      <label for="p-home" data-t="pHome"></label>
+      <input id="p-home" type="url" placeholder="https://github.com/utente/progetto">
+      <p class="hint" data-t-html="pChecks"></p>
+      <button class="primary" data-t="pGo"></button>
+      <div id="p-out" hidden>
+        <p class="hint" id="p-out-msg"></p>
+        <pre id="p-json"></pre>
+        <div class="acts"><a class="btn primary" id="p-gh" target="_blank" rel="noopener"></a><button type="button" id="p-copy" data-t="copy"></button></div>
+      </div>
+      <p class="hint" data-t-html="pRights"></p>
+    </form>
+  </section>
+
+  <footer data-t-html="footer"></footer>
+</main>
+<script src="store.js"></script>
+</body>
+</html>
